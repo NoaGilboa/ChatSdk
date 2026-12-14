@@ -4,6 +4,7 @@ import com.example.chatlibrary.models.Chat;
 import com.example.chatlibrary.models.Message;
 import com.example.chatlibrary.models.User;
 import com.example.chatlibrary.network.ChatApiService;
+import com.example.chatlibrary.network.Credentials;
 import com.example.chatlibrary.network.RetrofitClient;
 
 import java.util.List;
@@ -26,12 +27,12 @@ public class ChatSdk {
         return instance;
     }
 
-    public void registerUser(String username, String passwordHash, Callback<User> callback) {
-        apiService.registerUser(username, passwordHash).enqueue(callback);
+    public void registerUser(String username, String password, Callback<User> callback) {
+        apiService.registerUser(new Credentials(username, password)).enqueue(callback);
     }
 
     public void loginUser(String username, String password, Callback<User> callback) {
-        apiService.loginUser(username, password).enqueue(callback);
+        apiService.loginUser(new Credentials(username, password)).enqueue(callback);
     }
     public void loadUser(String userId, Callback<User> callback){
         apiService.getUserById(userId).enqueue(callback);

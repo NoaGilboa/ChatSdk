@@ -7,6 +7,7 @@ import com.example.chatlibrary.models.User;
 import java.util.List;
 
 import retrofit2.Call;
+import retrofit2.http.Body;
 import retrofit2.http.GET;
 import retrofit2.http.POST;
 import retrofit2.http.PUT;
@@ -17,12 +18,10 @@ public interface ChatApiService {
 
     // User APIs
     @POST("/users/register")
-    Call<User> registerUser(@Query("username") String username,
-                            @Query("passwordHash") String passwordHash);
+    Call<User> registerUser(@Body Credentials credentials);
 
-    @GET("/users/login")
-    Call<User> loginUser(@Query("username") String username,
-                         @Query("password") String password);
+    @POST("/users/login")
+    Call<User> loginUser(@Body Credentials credentials);
 
     @GET("/users/loadUser")
     Call<User> getUserById(@Query("userId") String userId);

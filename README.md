@@ -5,9 +5,8 @@ This repository contains a **Chat SDK** and an example **Android application** t
 
 ## Technologies Used
 - **Android SDK** (API Level 24+)
-- **Java & Kotlin**
+- **Java**
 - **Retrofit** (REST API calls)
-- **WebSocket** (real-time messaging)
 - **RecyclerView** (chat UI)
 - **Material Design Components**
 - **Gradle Build System**
@@ -101,10 +100,11 @@ chatSdk.getMessagesByChatId(chatId, callback);
 ## Example Application Features
 - **User Authentication** (Register/Login/Logout)
 - **Chat List** (Displays all active chats)
-- **Real-time Messaging** (Send/receive messages instantly)
+- **Messaging** (the chat screen checks for new messages every 3 seconds)
 - **User List** (Start a chat with any user)
 
 ## Future Enhancements
+- **WebSocket** delivery instead of polling
 - **Push Notifications** for new messages
 - **Group Chat Support**
 - **Message Read Receipts**
